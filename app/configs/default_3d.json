@@ -1,0 +1,94 @@
+{
+  "simulation": {
+    "dimensions": 3,
+    "description": "3D advection-diffusion-reaction in a fluid volume"
+  },
+
+  "domain": {
+    "x_min": 0.0,
+    "x_max": 1.0,
+    "y_min": 0.0,
+    "y_max": 1.0,
+    "z_min": 0.0,
+    "z_max": 1.0
+  },
+
+  "grid": {
+    "nx": 32,
+    "ny": 32,
+    "nz": 32
+  },
+
+  "time": {
+    "t_start": 0.0,
+    "t_end": 0.5,
+    "dt": 0.001,
+    "adaptive_dt": true,
+    "cfl_target": 0.4
+  },
+
+  "velocity": {
+    "type": "uniform",
+    "vx": 0.1,
+    "vy": 0.0,
+    "vz": 0.0,
+    "comment_poiseuille": "Set type to 'poiseuille' for parabolic profile in xy-plane; vx becomes max velocity"
+  },
+
+  "diffusion": {
+    "Dx": 0.01,
+    "Dy": 0.01,
+    "Dz": 0.01
+  },
+
+  "reaction": {
+    "decay_rate": 0.1,
+    "source": {
+      "enabled": true,
+      "type": "gaussian",
+      "x0": 0.2,
+      "y0": 0.5,
+      "z0": 0.5,
+      "amplitude": 1.0,
+      "sigma": 0.05
+    }
+  },
+
+  "initial_condition": {
+    "type": "gaussian",
+    "x0": 0.5,
+    "y0": 0.5,
+    "z0": 0.5,
+    "amplitude": 1.0,
+    "sigma_x": 0.05,
+    "sigma_y": 0.05,
+    "sigma_z": 0.05,
+    "comment_types": "Options: 'gaussian', 'uniform', 'zero', 'step'"
+  },
+
+  "boundary_conditions": {
+    "type": "dirichlet",
+    "x_min": 0.0,
+    "x_max": 0.0,
+    "y_min": 0.0,
+    "y_max": 0.0,
+    "z_min": 0.0,
+    "z_max": 0.0
+  },
+
+  "advection_scheme": "upwind",
+  "comment_advection": "Options: 'upwind' (stable, 1st-order) or 'lax_wendroff' (2nd-order)",
+
+  "output": {
+    "output_dir": "data/output",
+    "save_interval": 10,
+    "save_csv": true,
+    "save_plots": true,
+    "plot_interval": 50
+  },
+
+  "logging": {
+    "level": "INFO",
+    "log_file": "data/output/run_3d.log"
+  }
+}
